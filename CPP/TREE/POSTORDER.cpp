@@ -1,35 +1,57 @@
 #include<iostream>
 #include<vector>
-
 using namespace std;
 
 struct TreeNode {
     int val;
-    TreeNode *left;
     TreeNode *right;
-    TreeNode():val(0),left(nullptr),right(nullptr){}
-};
-void preorder(TreeNode *root,vector<int>&ans){
-    if(root==nullptr) return;
-    ans.push_back(root->val);
-    preorder(root->left,ans);
-    preorder(root->right,ans);
-}
-vector<int>preorderTraversal(TreeNode* root){
-    vector<int>ans;
-    preorder(root,ans);
-    return ans;
-}
-int main(){
-    int n;
-    cin>>n;
-    vector<int>ans(n);
-    for(int i=0;i<n;i++){
-        cin>>ans[i];
+    TreeNode *left;
+    TreeNode(int x){
+        val=x;
+        left=nullptr;
+        right=nullptr;
     }
-    for(int i=0;i<n;i++){
-        cout<<ans[i]<<" ";
-    }
-    return 0;
 
+};
+TreeNode *createTree(){
+    int x;
+    cin>>x;
+
+    if(x==-1) return nullptr;
+
+    TreeNode *root=new TreeNode(x);
+    root->left=createTree();
+    root->right=createTree();
+    return root;
+
+}
+
+void Postorder(TreeNode *root,vector<int>& ans){
+
+    if(root==nullptr) return ;
+    Postorder(root->left,ans);
+    Postorder(root->right,ans);
+    ans.push_back(root->val);
+}
+ vector<int>Traversal(TreeNode *root){
+    vector<int>ans;
+    Postorder(root,ans);
+    return ans;
+
+ }
+int main() {
+
+    cout << "Enter tree nodes (-1 for NULL): ";
+
+    TreeNode* root = createTree();
+
+    vector<int> ans = Traversal(root);
+
+    cout << "Postorder Traversal: ";
+
+    for (int x : ans) {
+        cout << x << " ";
+    }
+
+    return 0;
 }
